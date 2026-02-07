@@ -1,0 +1,12 @@
+#! kustomization.yaml
+# Generated code, do not edit
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+    - ../../base
+patches:
+    - path: db-C:\xampp3.0\htdocs\Editor_Portfolio\database.sql-persistentVolumeClaim.yaml
+    - path: db-db-data-persistentVolumeClaim.yaml
+    - path: php-C:\xampp3.0\htdocs\Editor_Portfolio\api-persistentVolumeClaim.yaml
+    - path: web-C:\xampp3.0\htdocs\Editor_Portfolio\api-persistentVolumeClaim.yaml
+    - path: web-service.yaml

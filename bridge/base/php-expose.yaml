@@ -1,0 +1,18 @@
+#! php-expose.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: Service
+metadata:
+    name: php
+    namespace: editor-portfolio
+    labels:
+        com.docker.compose.project: editor_portfolio
+        com.docker.compose.service: php
+spec:
+    selector:
+        com.docker.compose.project: editor_portfolio
+        com.docker.compose.service: php
+    ports:
+        - name: php-9000
+          port: 9000
+          targetPort: php-9000

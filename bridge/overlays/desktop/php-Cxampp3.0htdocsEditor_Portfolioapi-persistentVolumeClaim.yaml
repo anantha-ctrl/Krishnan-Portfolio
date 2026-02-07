@@ -1,0 +1,9 @@
+#! php-C:\xampp3.0\htdocs\Editor_Portfolio\api-persistentVolumeClaim.yaml
+# Generated code, do not edit
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+    name: php-c--xampp3-0-htdocs-editor-portfolio-api
+    namespace: editor-portfolio
+spec:
+    storageClassName: "hostpath" # see docker/desktop-storage-provisioner

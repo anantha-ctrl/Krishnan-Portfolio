@@ -1,0 +1,39 @@
+#! web-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: web
+    namespace: editor-portfolio
+    labels:
+        com.docker.compose.project: editor_portfolio
+        com.docker.compose.service: web
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: editor_portfolio
+            com.docker.compose.service: web
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: editor_portfolio
+                com.docker.compose.service: web
+                com.docker.compose.network.app-network: "true"
+        spec:
+            containers:
+                - name: web
+                  image: editor_portfolio-web
+                  imagePullPolicy: IfNotPresent
+                  ports:
+                    - name: web-80
+                      containerPort: 80
+                  volumeMounts:
+                    - name: var-www-html-api
+                      mountPath: /var/www/html/api
+            volumes:
+                - name: var-www-html-api
+                  hostPath:
+                    path: C:\xampp3.0\htdocs\Editor_Portfolio\api

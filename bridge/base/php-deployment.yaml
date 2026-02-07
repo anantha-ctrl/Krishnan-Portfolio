@@ -1,0 +1,48 @@
+#! php-deployment.yaml
+# Generated code, do not edit
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+    name: php
+    namespace: editor-portfolio
+    labels:
+        com.docker.compose.project: editor_portfolio
+        com.docker.compose.service: php
+spec:
+    replicas: 1
+    selector:
+        matchLabels:
+            com.docker.compose.project: editor_portfolio
+            com.docker.compose.service: php
+    strategy:
+        type: Recreate
+    template:
+        metadata:
+            labels:
+                com.docker.compose.project: editor_portfolio
+                com.docker.compose.service: php
+                com.docker.compose.network.app-network: "true"
+        spec:
+            containers:
+                - name: php
+                  image: editor_portfolio-php
+                  imagePullPolicy: IfNotPresent
+                  env:
+                    - name: DB_HOST
+                      value: "db"
+                    - name: DB_NAME
+                      value: "editor_portfolio_db"
+                    - name: DB_PASS
+                      value: "rootpassword"
+                    - name: DB_USER
+                      value: "root"
+                  ports:
+                    - name: php-9000
+                      containerPort: 9000
+                  volumeMounts:
+                    - name: var-www-html-api
+                      mountPath: /var/www/html/api
+            volumes:
+                - name: var-www-html-api
+                  hostPath:
+                    path: C:\xampp3.0\htdocs\Editor_Portfolio\api
